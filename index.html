@@ -20,7 +20,8 @@ h1{font-size:24px;text-align:center;margin:8px 0 4px;color:#f5c542}
 .big{font-size:54px;text-align:center;font-weight:bold;color:#f5c542}
 .hide{display:none}.mode{display:flex;gap:8px;margin-bottom:12px}.mode button{flex:1;font-size:14px;padding:9px}
 .mode button.on{border-color:#f5c542;color:#f5c542}
-</style></head><body><div class="app">
+</style><link rel="manifest" href="manifest.json">
+</head><body><div class="app">
 <h1>🇪🇬 تحدي المحافظات</h1><div class="sub">عواصم ومحافظات مصر، 10 أسئلة، 12 ثانية لكل سؤال</div>
 <div id="start" class="card">
 <div class="mode" id="mode"><div style="width:100%;font-size:13px;color:#8fa3b3;margin-bottom:4px">اختار نوع الأسئلة</div></div>
@@ -61,4 +62,20 @@ $("again").onclick=()=>{$("end").classList.add("hide");$("start").classList.remo
 $("share").onclick=()=>{const tx="جبت "+score+" من 10 في تحدي المحافظات المصرية 🇪🇬 تقدر تجيب أكتر؟ "+location.href.split("#")[0];
  if(navigator.share){navigator.share({text:tx}).catch(()=>{})}else if(navigator.clipboard){navigator.clipboard.writeText(tx);$("share").textContent="اتنسخت ✅"}};
 document.querySelector('[data-m="cap"]').style.borderColor="#f5c542";bestShow();
-</script></body></html>
+</script>
+<!-- muse-fix: localStorage export/import -->
+<div style="margin:12px;text-align:center">
+ <button onclick="museExportLS()">تصدير البيانات</button>
+ <label style="cursor:pointer">استيراد <input type="file" accept=".json" style="display:none" onchange="museImportLS(this)"></label>
+</div>
+<script>
+function museExportLS(){var d={};for(var i=0;i<localStorage.length;i++){var k=localStorage.key(i);d[k]=localStorage.getItem(k);}var b=new Blob([JSON.stringify(d)],{type:'application/json'});var a=document.createElement('a');a.href=URL.createObjectURL(b);a.download='backup.json';a.click();}
+function museImportLS(inp){var f=inp.files[0];if(!f)return;var r=new FileReader();r.onload=function(){try{var d=JSON.parse(r.result);Object.keys(d).forEach(function(k){localStorage.setItem(k,d[k]);});location.reload();}catch(e){alert('ملف غير صالح');}};r.readAsText(f);}
+</script>
+
+
+<script>
+if ('serviceWorker' in navigator) { navigator.serviceWorker.register('./sw.js').catch(function(){}); }
+</script>
+
+</body></html>
