@@ -21,6 +21,7 @@ h1{font-size:24px;text-align:center;margin:8px 0 4px;color:#f5c542}
 .hide{display:none}.mode{display:flex;gap:8px;margin-bottom:12px}.mode button{flex:1;font-size:14px;padding:9px}
 .mode button.on{border-color:#f5c542;color:#f5c542}
 </style><link rel="manifest" href="manifest.json">
+<link rel="apple-touch-icon" href="icon.svg">
 </head><body><div class="app">
 <h1>🇪🇬 تحدي المحافظات</h1><div class="sub">عواصم ومحافظات مصر، 10 أسئلة، 12 ثانية لكل سؤال</div>
 <div id="start" class="card">
@@ -78,4 +79,15 @@ function museImportLS(inp){var f=inp.files[0];if(!f)return;var r=new FileReader(
 if ('serviceWorker' in navigator) { navigator.serviceWorker.register('./sw.js').catch(function(){}); }
 </script>
 
+<!-- زر تثبيت التطبيق (PWA) -->
+<button id="pwa-install-btn" hidden>تثبيت التطبيق</button>
+<div id="pwa-install-help" hidden>
+  <p><strong>تثبيت يدوي:</strong></p>
+  <ul>
+    <li>أندرويد (Chrome): قائمة ⋮ ← «تثبيت التطبيق» أو «إضافة إلى الشاشة الرئيسية».</li>
+    <li>آيفون (Safari): زر المشاركة ← «إضافة إلى الشاشة الرئيسية».</li>
+    <li>كمبيوتر (Chrome/Edge): أيقونة التثبيت في شريط العنوان ← «تثبيت».</li>
+  </ul>
+</div>
+<script src="./install.js" defer></script>
 </body></html>
