@@ -22,6 +22,7 @@ h1{font-size:24px;text-align:center;margin:8px 0 4px;color:#f5c542}
 .mode button.on{border-color:#f5c542;color:#f5c542}
 </style><link rel="manifest" href="manifest.json">
 <link rel="apple-touch-icon" href="icon.svg">
+<style>/* simfix3-E: tap targets >=44px (round-3 #5) */button,[role="button"]{min-height:44px}</style>
 </head><body><div class="app">
 <h1>🇪🇬 تحدي المحافظات</h1><div class="sub">عواصم ومحافظات مصر، 10 أسئلة، 12 ثانية لكل سؤال</div>
 <div id="start" class="card">
@@ -73,7 +74,7 @@ document.querySelector('[data-m="cap"]').style.borderColor="#f5c542";bestShow();
 </div>
 <script>
 function museExportLS(){var d={};for(var i=0;i<localStorage.length;i++){var k=localStorage.key(i);d[k]=localStorage.getItem(k);}var b=new Blob([JSON.stringify(d)],{type:'application/json'});var a=document.createElement('a');a.href=URL.createObjectURL(b);a.download='backup.json';a.click();}
-function museImportLS(inp){var f=inp.files[0];if(!f)return;var r=new FileReader();r.onload=function(){try{var d=JSON.parse(r.result);Object.keys(d).forEach(function(k){localStorage.setItem(k,d[k]);});location.reload();}catch(e){alert('ملف غير صالح');}};r.readAsText(f);}
+function museImportLS(inp){var f=inp.files[0];if(!f)return;var r=new FileReader();r.onload=function(){try{var d=JSON.parse(r.result);Object.keys(d).forEach(function(k){localStorage.setItem(k,d[k]);});location.reload();}catch(e){var m=document.getElementById('muse-import-msg');if(!m){m=document.createElement('div');m.id='muse-import-msg';m.setAttribute('role','alert');m.style.cssText='margin:12px auto;max-width:480px;padding:12px 16px;border-radius:12px;background:#8a2b2b;color:#fff;font-weight:700;text-align:center';document.body.appendChild(m);}m.textContent='ملف غير صالح — اختر ملف نسخة احتياطية سليم بصيغة JSON.';}};r.readAsText(f);}
 </script>
 
 
