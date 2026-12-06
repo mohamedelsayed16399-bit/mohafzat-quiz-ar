@@ -35,6 +35,16 @@ h1{font-size:24px;text-align:center;margin:8px 0 4px;color:#f5c542}
 <div id="end" class="card hide"><div class="big" id="fin"></div><div class="q" id="msg"></div><button class="btn" id="share">انسخ نتيجتك وشاركها</button><button class="btn" id="again" style="margin-top:8px;background:#1d3348;color:#fff">العب تاني</button></div>
 </div>
 <script>
+/* muse-fix: safe storage wrapper — falls back to memory when localStorage is blocked */
+window.museLS=(function(){var mem={},ls=null;try{ls=window.localStorage;ls.setItem('__muse_t','1');ls.removeItem('__muse_t');}catch(e){ls=null;}
+function keys(){try{return ls?Object.keys(ls):Object.keys(mem);}catch(e){return Object.keys(mem);}}
+return{
+ getItem:function(k){try{var v=ls?ls.getItem(k):null;return v!==null&&v!==undefined?v:(k in mem?mem[k]:null);}catch(e){return k in mem?mem[k]:null;}},
+ setItem:function(k,v){mem[k]=String(v);try{if(ls)ls.setItem(k,v);}catch(e){}},
+ removeItem:function(k){delete mem[k];try{if(ls)ls.removeItem(k);}catch(e){}},
+ key:function(i){var ks=keys();return i<ks.length?ks[i]:null;},
+ get length(){return keys().length;}
+};})();
 const G=[["القاهرة","القاهرة"],["الجيزة","الجيزة"],["الإسكندرية","الإسكندرية"],["القليوبية","بنها"],["الشرقية","الزقازيق"],["الدقهلية","المنصورة"],["البحيرة","دمنهور"],["الغربية","طنطا"],["المنوفية","شبين الكوم"],["كفر الشيخ","كفر الشيخ"],["دمياط","دمياط"],["بورسعيد","بورسعيد"],["الإسماعيلية","الإسماعيلية"],["السويس","السويس"],["شمال سيناء","العريش"],["جنوب سيناء","الطور"],["الفيوم","الفيوم"],["بني سويف","بني سويف"],["المنيا","المنيا"],["أسيوط","أسيوط"],["سوهاج","سوهاج"],["قنا","قنا"],["الأقصر","الأقصر"],["أسوان","أسوان"],["البحر الأحمر","الغردقة"],["الوادي الجديد","الخارجة"],["مطروح","مرسى مطروح"]];
 const C=[["المحلة الكبرى","الغربية"],["كوم أمبو","أسوان"],["إدفو","أسوان"],["دسوق","كفر الشيخ"],["رشيد","البحيرة"],["كفر الدوار","البحيرة"],["العاشر من رمضان","الشرقية"],["بلبيس","الشرقية"],["ميت غمر","الدقهلية"],["طلخا","الدقهلية"],["السادات","المنوفية"],["أشمون","المنوفية"],["الخانكة","القليوبية"],["شبرا الخيمة","القليوبية"],["6 أكتوبر","الجيزة"],["أبو النمرس","الجيزة"],["ملوي","المنيا"],["أبوتيج","أسيوط"],["جرجا","سوهاج"],["نجع حمادي","قنا"],["إسنا","الأقصر"],["شرم الشيخ","جنوب سيناء"],["دهب","جنوب سيناء"],["رأس غارب","البحر الأحمر"],["مرسى علم","البحر الأحمر"],["سيوة","مطروح"],["العلمين","مطروح"],["الواحات البحرية","الجيزة"],["رفح","شمال سيناء"],["فارسكور","دمياط"],["رأس البر","دمياط"],["القنطرة","الإسماعيلية"],["الطود","الأقصر"],["إطسا","الفيوم"],["الواسطي","بني سويف"],["بيلا","كفر الشيخ"],["بسيون","الغربية"]];
 const L=[["أهرامات الجيزة","الجيزة"],["برج القاهرة","القاهرة"],["مكتبة الإسكندرية","الإسكندرية"],["معبد الكرنك","الأقصر"],["معبد أبو سمبل","أسوان"],["قلعة قايتباي","الإسكندرية"],["سد أسوان العالي","أسوان"],["وادي الملوك","الأقصر"],["محمية رأس محمد","جنوب سيناء"],["جبل سانت كاترين","جنوب سيناء"],["واحة سيوة","مطروح"],["قلعة صلاح الدين","القاهرة"],["المتحف المصري الكبير","الجيزة"],["بحيرة قارون","الفيوم"],["وادي الحيتان","الفيوم"],["معبد دندرة","قنا"]];
@@ -57,10 +67,10 @@ function pick(b,c){if(answered)return;answered=true;clearInterval(t);const o=qs[
  $("sc").textContent="النتيجة: "+score;$("next").textContent=i===9?"شوف نتيجتك":"اللي بعده";$("next").classList.remove("hide")}
 function finish(){$("play").classList.add("hide");$("end").classList.remove("hide");$("fin").textContent=score+" / 10";
  const m=score===10?"أسطورة! عارف مصر زي كف إيدك 🔥":score>=8?"ممتاز! شبه جغرافي 👏":score>=5?"كويس، بس محتاج مراجعة 😅":"لازم ترجع تذاكر الجغرافيا 😂";$("msg").textContent=m;
- const k="mq_best_"+mode;const b=+localStorage.getItem(k)||0;if(score>b)localStorage.setItem(k,score)}
+ const k="mq_best_"+mode;const b=+museLS.getItem(k)||0;if(score>b)museLS.setItem(k,score)}
 $("next").onclick=()=>{if(i===9)finish();else{i++;show()}};
 document.querySelectorAll("[data-m]").forEach(b=>b.onclick=()=>{mode=b.dataset.m;document.querySelectorAll("[data-m]").forEach(x=>x.style.borderColor=x===b?"#f5c542":"");bestShow()});
-function bestShow(){const b=localStorage.getItem("mq_best_"+mode);$("best").textContent=b?"أعلى نتيجة ليك: "+b+" / 10":""}
+function bestShow(){const b=museLS.getItem("mq_best_"+mode);$("best").textContent=b?"أعلى نتيجة ليك: "+b+" / 10":""}
 $("go").onclick=()=>{qs=build();i=0;score=0;$("start").classList.add("hide");$("end").classList.add("hide");$("play").classList.remove("hide");show()};
 $("again").onclick=()=>{$("end").classList.add("hide");$("start").classList.remove("hide");bestShow()};
 $("share").onclick=()=>{const tx="جبت "+score+" من 10 في تحدي المحافظات المصرية 🇪🇬 تقدر تجيب أكتر؟ "+location.href.split("#")[0];
@@ -73,8 +83,8 @@ document.querySelector('[data-m="cap"]').style.borderColor="#f5c542";bestShow();
  <label style="cursor:pointer">استيراد <input type="file" accept=".json" style="display:none" onchange="museImportLS(this)"></label>
 </div>
 <script>
-function museExportLS(){var d={};for(var i=0;i<localStorage.length;i++){var k=localStorage.key(i);d[k]=localStorage.getItem(k);}var b=new Blob([JSON.stringify(d)],{type:'application/json'});var a=document.createElement('a');a.href=URL.createObjectURL(b);a.download='backup.json';a.click();}
-function museImportLS(inp){var f=inp.files[0];if(!f)return;var r=new FileReader();r.onload=function(){try{var d=JSON.parse(r.result);Object.keys(d).forEach(function(k){localStorage.setItem(k,d[k]);});location.reload();}catch(e){var m=document.getElementById('muse-import-msg');if(!m){m=document.createElement('div');m.id='muse-import-msg';m.setAttribute('role','alert');m.style.cssText='margin:12px auto;max-width:480px;padding:12px 16px;border-radius:12px;background:#8a2b2b;color:#fff;font-weight:700;text-align:center';document.body.appendChild(m);}m.textContent='ملف غير صالح — اختر ملف نسخة احتياطية سليم بصيغة JSON.';}};r.readAsText(f);}
+function museExportLS(){var d={};for(var i=0;i<museLS.length;i++){var k=museLS.key(i);d[k]=museLS.getItem(k);}var b=new Blob([JSON.stringify(d)],{type:'application/json'});var a=document.createElement('a');a.href=URL.createObjectURL(b);a.download='backup.json';a.click();}
+function museImportLS(inp){var f=inp.files[0];if(!f)return;var r=new FileReader();r.onload=function(){try{var d=JSON.parse(r.result);if(!d||typeof d!=='object'||Array.isArray(d))throw 0;Object.keys(d).forEach(function(k){museLS.setItem(k,d[k]);});location.reload();}catch(e){var m=document.getElementById('muse-import-msg');if(!m){m=document.createElement('div');m.id='muse-import-msg';m.setAttribute('role','alert');m.style.cssText='margin:12px auto;max-width:480px;padding:12px 16px;border-radius:12px;background:#8a2b2b;color:#fff;font-weight:700;text-align:center';document.body.appendChild(m);}m.textContent='ملف غير صالح — اختر ملف نسخة احتياطية سليم بصيغة JSON.';}};r.readAsText(f);}
 </script>
 
 
