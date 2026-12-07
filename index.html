@@ -23,6 +23,13 @@ h1{font-size:24px;text-align:center;margin:8px 0 4px;color:#f5c542}
 </style><link rel="manifest" href="manifest.json">
 <link rel="apple-touch-icon" href="icon.svg">
 <style>/* simfix3-E: tap targets >=44px (round-3 #5) */button,[role="button"]{min-height:44px}</style>
+<style>/* simfix5-E: narrow/200%-zoom overflow — mode buttons must wrap + shrink below content width */
+.mode{flex-wrap:wrap}
+.mode button{min-width:0;overflow-wrap:anywhere;word-break:break-word}
+.top{flex-wrap:wrap}
+.q,.opts button{overflow-wrap:anywhere;min-width:0}
+.app,.card{max-width:100%}
+</style>
 </head><body><div class="app">
 <h1>🇪🇬 تحدي المحافظات</h1><div class="sub">عواصم ومحافظات مصر، 10 أسئلة، 12 ثانية لكل سؤال</div>
 <div id="start" class="card">
@@ -74,7 +81,7 @@ function bestShow(){const b=museLS.getItem("mq_best_"+mode);$("best").textConten
 $("go").onclick=()=>{qs=build();i=0;score=0;$("start").classList.add("hide");$("end").classList.add("hide");$("play").classList.remove("hide");show()};
 $("again").onclick=()=>{$("end").classList.add("hide");$("start").classList.remove("hide");bestShow()};
 $("share").onclick=()=>{const tx="جبت "+score+" من 10 في تحدي المحافظات المصرية 🇪🇬 تقدر تجيب أكتر؟ "+location.href.split("#")[0];
- if(navigator.share){navigator.share({text:tx}).catch(()=>{})}else if(navigator.clipboard){navigator.clipboard.writeText(tx);$("share").textContent="اتنسخت ✅"}};
+ if(navigator.share){navigator.share({text:tx}).catch(()=>{})}else if(navigator.clipboard){navigator.clipboard.writeText(tx).then(function(){$("share").textContent="اتنسخت ✅"},function(){$("share").textContent="⚠️ النسخ مش متاح — انسخ النتيجة يدويًا";});}};
 document.querySelector('[data-m="cap"]').style.borderColor="#f5c542";bestShow();
 </script>
 <!-- muse-fix: localStorage export/import -->
