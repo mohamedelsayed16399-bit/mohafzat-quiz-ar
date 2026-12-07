@@ -23,9 +23,13 @@ h1{font-size:24px;text-align:center;margin:8px 0 4px;color:#f5c542}
 </style><link rel="manifest" href="manifest.json">
 <link rel="apple-touch-icon" href="icon.svg">
 <style>/* simfix3-E: tap targets >=44px (round-3 #5) */button,[role="button"]{min-height:44px}</style>
-<style>/* simfix5-E: narrow/200%-zoom overflow — mode buttons must wrap + shrink below content width */
+<style>/* simfix5-E: narrow/200%-zoom overflow — body was a nowrap ROW flex, so .app shared
+   the line with the export/import div and shrank (208px wide at 320w, mode buttons
+   collapsing into tall 33px columns). Column layout restores full width; mode buttons
+   wrap to new rows (word-boundary wrap only) instead of shrinking below content. */
+body{flex-direction:column;align-items:center}
 .mode{flex-wrap:wrap}
-.mode button{min-width:0;overflow-wrap:anywhere;word-break:break-word}
+.mode button{min-width:0}
 .top{flex-wrap:wrap}
 .q,.opts button{overflow-wrap:anywhere;min-width:0}
 .app,.card{max-width:100%}
