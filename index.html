@@ -33,7 +33,13 @@ body{flex-direction:column;align-items:center}
 .q,.opts button{overflow-wrap:anywhere;min-width:0}
 .app,.card{max-width:100%}
 </style>
-</head><body><div class="app">
+<style>#rev{margin:10px 0 4px;text-align:right}
+#rev .rvh{font-size:14px;color:#f5c542;margin:10px 0 6px;font-weight:700}
+#rev .rvi{background:#0f2233;border:1px solid #1d3348;border-right:4px solid #ff6b6b;border-radius:10px;padding:9px 11px;margin-bottom:7px;font-size:14px;line-height:1.7}
+#rev .rvi b{display:block;color:#ffb3b3;font-weight:700;margin-bottom:3px}
+#rev .rvi span{color:#7ee0a5}
+#rev .rvi em{display:block;color:#ff9b9b;font-style:normal;margin-top:2px}
+</style></head><body><div class="app">
 <h1>🇪🇬 تحدي المحافظات</h1><div class="sub">عواصم ومحافظات مصر، 10 أسئلة، 12 ثانية لكل سؤال</div>
 <div id="start" class="card">
 <div class="mode" id="mode"><div style="width:100%;font-size:13px;color:#8fa3b3;margin-bottom:4px">اختار نوع الأسئلة</div></div>
@@ -42,7 +48,7 @@ body{flex-direction:column;align-items:center}
 <button class="btn" id="go">يلا نبدأ</button></div>
 <div id="play" class="card hide"><div class="top"><span id="n"></span><span id="sc"></span></div><div class="bar"><i id="bar"></i></div>
 <div class="q" id="q"></div><div class="opts" id="opts"></div><button class="btn hide" id="next" style="margin-top:12px">اللي بعده</button></div>
-<div id="end" class="card hide"><div class="big" id="fin"></div><div class="q" id="msg"></div><button class="btn" id="share">انسخ نتيجتك وشاركها</button><button class="btn" id="again" style="margin-top:8px;background:#1d3348;color:#fff">العب تاني</button></div>
+<div id="end" class="card hide"><div class="big" id="fin"></div><div class="q" id="msg"></div><div id="rev"></div><button class="btn" id="retry" style="display:none;margin-top:8px;background:#f5c542;color:#1a1200">🔁 عيد اللي غلطت فيه</button><button class="btn" id="share">انسخ نتيجتك وشاركها</button><button class="btn" id="again" style="margin-top:8px;background:#1d3348;color:#fff">العب تاني</button></div>
 </div>
 <script>
 /* muse-fix: safe storage wrapper — falls back to memory when localStorage is blocked */
@@ -58,7 +64,7 @@ return{
 const G=[["القاهرة","القاهرة"],["الجيزة","الجيزة"],["الإسكندرية","الإسكندرية"],["القليوبية","بنها"],["الشرقية","الزقازيق"],["الدقهلية","المنصورة"],["البحيرة","دمنهور"],["الغربية","طنطا"],["المنوفية","شبين الكوم"],["كفر الشيخ","كفر الشيخ"],["دمياط","دمياط"],["بورسعيد","بورسعيد"],["الإسماعيلية","الإسماعيلية"],["السويس","السويس"],["شمال سيناء","العريش"],["جنوب سيناء","الطور"],["الفيوم","الفيوم"],["بني سويف","بني سويف"],["المنيا","المنيا"],["أسيوط","أسيوط"],["سوهاج","سوهاج"],["قنا","قنا"],["الأقصر","الأقصر"],["أسوان","أسوان"],["البحر الأحمر","الغردقة"],["الوادي الجديد","الخارجة"],["مطروح","مرسى مطروح"]];
 const C=[["المحلة الكبرى","الغربية"],["كوم أمبو","أسوان"],["إدفو","أسوان"],["دسوق","كفر الشيخ"],["رشيد","البحيرة"],["كفر الدوار","البحيرة"],["العاشر من رمضان","الشرقية"],["بلبيس","الشرقية"],["ميت غمر","الدقهلية"],["طلخا","الدقهلية"],["السادات","المنوفية"],["أشمون","المنوفية"],["الخانكة","القليوبية"],["شبرا الخيمة","القليوبية"],["6 أكتوبر","الجيزة"],["أبو النمرس","الجيزة"],["ملوي","المنيا"],["أبوتيج","أسيوط"],["جرجا","سوهاج"],["نجع حمادي","قنا"],["إسنا","الأقصر"],["شرم الشيخ","جنوب سيناء"],["دهب","جنوب سيناء"],["رأس غارب","البحر الأحمر"],["مرسى علم","البحر الأحمر"],["سيوة","مطروح"],["العلمين","مطروح"],["الواحات البحرية","الجيزة"],["رفح","شمال سيناء"],["فارسكور","دمياط"],["رأس البر","دمياط"],["القنطرة","الإسماعيلية"],["الطود","الأقصر"],["إطسا","الفيوم"],["الواسطي","بني سويف"],["بيلا","كفر الشيخ"],["بسيون","الغربية"]];
 const L=[["أهرامات الجيزة","الجيزة"],["برج القاهرة","القاهرة"],["مكتبة الإسكندرية","الإسكندرية"],["معبد الكرنك","الأقصر"],["معبد أبو سمبل","أسوان"],["قلعة قايتباي","الإسكندرية"],["سد أسوان العالي","أسوان"],["وادي الملوك","الأقصر"],["محمية رأس محمد","جنوب سيناء"],["جبل سانت كاترين","جنوب سيناء"],["واحة سيوة","مطروح"],["قلعة صلاح الدين","القاهرة"],["المتحف المصري الكبير","الجيزة"],["بحيرة قارون","الفيوم"],["وادي الحيتان","الفيوم"],["معبد دندرة","قنا"]];
-const $=id=>document.getElementById(id);let mode="cap",qs=[],i=0,score=0,t=null,left=12,answered=false;
+const $=id=>document.getElementById(id);let mode="cap",qs=[],i=0,score=0,t=null,left=12,answered=false,wrong=[];
 function shuf(a){a=a.slice();for(let k=a.length-1;k>0;k--){const j=Math.floor(Math.random()*(k+1));[a[k],a[j]]=[a[j],a[k]]}return a}
 function build(){
  if(mode==="cap"){return shuf(G).slice(0,10).map(g=>{const r=Math.random()<.5;
@@ -66,22 +72,42 @@ function build(){
  if(mode==="lm"){return shuf(L).slice(0,10).map(c=>({q:"معلم «"+c[0]+"» موجود في محافظة إيه؟",a:c[1],pool:G.map(x=>x[0])}));}
  return shuf(C).slice(0,10).map(c=>({q:"مدينة "+c[0]+" تابعة لأنهي محافظة؟",a:c[1],pool:G.map(x=>x[0])}));
 }
-function show(){answered=false;const o=qs[i];$("n").textContent="سؤال "+(i+1)+" من 10";$("sc").textContent="النتيجة: "+score;$("q").textContent=o.q;
+function show(){answered=false;const o=qs[i];$("n").textContent="سؤال "+(i+1)+" من "+qs.length;$("sc").textContent="النتيجة: "+score;$("q").textContent=o.q;
  const w=shuf(o.pool.filter(x=>x!==o.a)).slice(0,3);const ch=shuf([o.a,...w]);$("opts").innerHTML="";
  ch.forEach(c=>{const b=document.createElement("button");b.textContent=c;b.onclick=()=>pick(b,c);$("opts").appendChild(b)});
  $("next").classList.add("hide");left=12;tick();clearInterval(t);t=setInterval(()=>{left-=.2;tick();if(left<=0){clearInterval(t);pick(null,null)}},200)}
 function tick(){$("bar").style.width=Math.max(0,left/12*100)+"%"}
 function pick(b,c){if(answered)return;answered=true;clearInterval(t);const o=qs[i];
  [...$("opts").children].forEach(x=>{x.disabled=true;if(x.textContent===o.a)x.classList.add("ok")});
- if(c===o.a){score+=1;if(left>8)score+=0}else if(b)b.classList.add("no");
- $("sc").textContent="النتيجة: "+score;$("next").textContent=i===9?"شوف نتيجتك":"اللي بعده";$("next").classList.remove("hide")}
-function finish(){$("play").classList.add("hide");$("end").classList.remove("hide");$("fin").textContent=score+" / 10";
+ if(c===o.a){score+=1}else{wrong.push({q:o.q,a:o.a,c:c||null,pool:o.pool});if(b)b.classList.add("no");}
+ $("sc").textContent="النتيجة: "+score;$("next").textContent=i===qs.length-1?"شوف نتيجتك":"اللي بعده";$("next").classList.remove("hide")}
+function finish(){$("play").classList.add("hide");$("end").classList.remove("hide");$("fin").textContent=score+" / "+qs.length;
+ const rv=$("rev");rv.innerHTML="";
+ if(wrong.length){
+  const h=document.createElement("div");h.className="rvh";h.textContent="راجع اللي غلطت فيه ("+wrong.length+"):";rv.appendChild(h);
+  wrong.forEach(w=>{const d=document.createElement("div");d.className="rvi";
+   const q=document.createElement("b");q.textContent=w.q;
+   const an=document.createElement("span");an.textContent="الصح: "+w.a;
+   d.appendChild(q);d.appendChild(an);
+   if(w.c){const wr=document.createElement("em");wr.textContent="إجابتك: "+w.c;d.appendChild(wr)}
+   rv.appendChild(d)})
+ }else{
+  const d=document.createElement("div");d.className="rvh";d.textContent="مفيش ولا غلطة 👏";rv.appendChild(d)
+ }
  const m=score===10?"أسطورة! عارف مصر زي كف إيدك 🔥":score>=8?"ممتاز! شبه جغرافي 👏":score>=5?"كويس، بس محتاج مراجعة 😅":"لازم ترجع تذاكر الجغرافيا 😂";$("msg").textContent=m;
+ const rb=$("retry");
+ if(wrong.length){rb.style.display="block";rb.textContent="🔁 عيد اللي غلطت فيه ("+wrong.length+")";}
+ else{rb.style.display="none";}
+ $("retry").onclick=()=>{
+  const w=wrong.slice();if(!w.length)return;
+  qs=w.map(x=>({q:x.q,a:x.a,pool:x.pool}));i=0;score=0;wrong=[];
+  $("end").classList.add("hide");$("play").classList.remove("hide");show();
+ };
  const k="mq_best_"+mode;const b=+museLS.getItem(k)||0;if(score>b)museLS.setItem(k,score)}
-$("next").onclick=()=>{if(i===9)finish();else{i++;show()}};
+$("next").onclick=()=>{if(i===qs.length-1)finish();else{i++;show()}};
 document.querySelectorAll("[data-m]").forEach(b=>b.onclick=()=>{mode=b.dataset.m;document.querySelectorAll("[data-m]").forEach(x=>x.style.borderColor=x===b?"#f5c542":"");bestShow()});
 function bestShow(){const b=museLS.getItem("mq_best_"+mode);$("best").textContent=b?"أعلى نتيجة ليك: "+b+" / 10":""}
-$("go").onclick=()=>{qs=build();i=0;score=0;$("start").classList.add("hide");$("end").classList.add("hide");$("play").classList.remove("hide");show()};
+$("go").onclick=()=>{qs=build();i=0;score=0;wrong=[];$("start").classList.add("hide");$("end").classList.add("hide");$("play").classList.remove("hide");show()};
 $("again").onclick=()=>{$("end").classList.add("hide");$("start").classList.remove("hide");bestShow()};
 $("share").onclick=()=>{const tx="جبت "+score+" من 10 في تحدي المحافظات المصرية 🇪🇬 تقدر تجيب أكتر؟ "+location.href.split("#")[0];
  if(navigator.share){navigator.share({text:tx}).catch(()=>{})}else if(navigator.clipboard){navigator.clipboard.writeText(tx).then(function(){$("share").textContent="اتنسخت ✅"},function(){$("share").textContent="⚠️ النسخ مش متاح — انسخ النتيجة يدويًا";});}};
